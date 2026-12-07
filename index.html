@@ -69,9 +69,36 @@ label{font-size:14px;font-weight:600}
 .band>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .band-shade{position:absolute;inset:0;background:rgba(28,22,16,.62)}
 .band-inner{position:relative;max-width:720px;margin:0 auto}
+.rv{opacity:0;transform:translateY(32px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.rv{opacity:1;transform:none;transition:none}}
+[hidden]{display:none!important}
+#cover{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:24px;background:#14100c url('assets/hero-kiss.jpg') center/cover no-repeat}
+#cover::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,12,.6),rgba(20,16,12,.85))}
+#cover .cv{position:relative;max-width:420px;width:100%}
+#cover .cv small{letter-spacing:.25em;text-transform:uppercase;font-size:13px}
+#cover .cv h1{font-family:inherit;font-size:clamp(40px,11vw,64px);margin:12px 0 8px;font-weight:400}
+#cover .cv .tgl{font-size:17px;margin:0}
+#cover .cv .kepada{margin-top:36px;font-size:14px;opacity:.9}
+#cover .cv .nama{font-size:22px;margin:6px 0 0}
+#cover .cv button{margin-top:36px;padding:14px 32px;border:1px solid #fff;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-size:16px;cursor:pointer;letter-spacing:.04em}
+#cover.out{opacity:0;transition:opacity .8s ease;pointer-events:none}
 </style>
 </head>
 <body>
+<!-- COVER -->
+<div id="cover" role="dialog" aria-label="Undangan pernikahan">
+  <div class="cv">
+    <small>The Wedding of</small>
+    <h1>Edward &amp; Gwen</h1>
+    <p class="tgl">Sabtu, 20 Maret 2027</p>
+    <p class="kepada">Kepada Yth.</p>
+    <p id="coverNama" class="nama">Bapak/Ibu/Saudara/i</p>
+    <button id="bukaBtn" type="button">Buka Undangan</button>
+  </div>
+</div>
+
+
 
 <button id="muteBtn" type="button" aria-label="Matikan suara">
   <svg id="iconOn" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
@@ -228,7 +255,13 @@ label{font-size:14px;font-weight:600}
 /* ==== PENGATURAN ==== */
 const WEDDING = new Date('2027-03-20T08:00:00+07:00');
 // Tempel URL Web App Apps Script Anda di sini (lihat petunjuk)
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx1Kw-9ZeUJZNa18RQcjlKm2rtcpHSCWk7_EQBlcWwS0h50hMQDqYJkdqOmV7ufwZ8gLA/exec';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw2Esy-92Gyf9y2AWGtKgm3QC-xkvh-AyF2kiPNZ10M76zSyXegzYWd3rzeuhA5QLSeeQ/exec';
+
+/* ==== Nama tamu dari link, contoh: ...index.html?to=Budi+Santoso ==== */
+try {
+  const to = new URLSearchParams(location.search).get('to');
+  if (to && to.trim()) document.getElementById('coverNama').textContent = to.trim().slice(0, 60);
+} catch (e) {}
 
 /* ==== Hitung mundur ==== */
 function tick(){
@@ -240,8 +273,13 @@ function tick(){
 tick(); setInterval(tick, 1000);
 
 /* ==== Musik: diputar otomatis, berulang, bisa dimatikan ==== */
-const bgm = new Audio('assets/perfect.webm');
+// Dua format: MP3 untuk iPhone/browser dalam aplikasi, WebM untuk Android/desktop
+const bgm = document.createElement('audio');
 bgm.loop = true;
+bgm.preload = 'auto';
+[['assets/perfect.mp3','audio/mpeg'],['assets/perfect.webm','audio/webm']].forEach(([src,type]) => {
+  const so = document.createElement('source'); so.src = src; so.type = type; bgm.appendChild(so);
+});
 const muteBtn = document.getElementById('muteBtn');
 function setMuteUI(m){
   document.getElementById('iconOn').hidden = m;
@@ -253,7 +291,18 @@ muteBtn.addEventListener('click', () => {
   setMuteUI(bgm.muted);
   if (!bgm.muted) bgm.play().catch(()=>{});
 });
-const playing = bgm.play();
+/* Tombol "Buka Undangan" membuka halaman dan memutar musik (klik = izin audio) */
+document.getElementById('bukaBtn').addEventListener('click', () => {
+  const cover = document.getElementById('cover');
+  cover.classList.add('out');
+  bgm.muted = false;
+  bgm.play().catch(() => {});
+  setTimeout(() => { cover.hidden = true; }, 800);
+  window.scrollTo(0, 0);
+});
+document.body.style.overflow = 'hidden';
+document.getElementById('bukaBtn').addEventListener('click', () => { document.body.style.overflow = ''; }, { once: true });
+const playing = null;
 if (playing && playing.catch) {
   playing.catch(() => {
     const unlock = () => { if (!bgm.muted) bgm.play().catch(()=>{}); cleanup(); };
@@ -322,6 +371,19 @@ async function loadWishes(){
 }
 loadWishes();
 setInterval(loadWishes, 10000);
+/* ==== Animasi teks saat digulir: muncul saat masuk layar, hilang lagi saat digulir ke atas ==== */
+(function(){
+  const targets = document.querySelectorAll('section:not(.hero)');
+  targets.forEach(el => el.classList.add('rv'));
+  if (!('IntersectionObserver' in window)) { targets.forEach(el => el.classList.add('in')); return; }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) en.target.classList.add('in');
+      else if (en.boundingClientRect.top > 0) en.target.classList.remove('in'); // di bawah layar: sembunyikan lagi
+    });
+  }, { threshold: 0.15 });
+  targets.forEach(el => io.observe(el));
+})();
 </script>
 </body>
 </html>
