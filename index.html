@@ -82,6 +82,15 @@ label{font-size:14px;font-weight:600}
 #cover .cv .kepada{margin-top:36px;font-size:14px;opacity:.9}
 #cover .cv .nama{font-size:22px;margin:6px 0 0}
 #cover .cv button{margin-top:36px;padding:14px 32px;border:1px solid #fff;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-size:16px;cursor:pointer;letter-spacing:.04em}
+.gold-text{
+  background:linear-gradient(100deg,#8a6a2e 0%,#c9a449 20%,#f7e7b4 40%,#c9a449 55%,#8a6a2e 75%,#e9cf86 90%,#8a6a2e 100%);
+  background-size:250% auto;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  animation:goldShine 4s linear infinite;
+}
+@keyframes goldShine{to{background-position:250% center}}
+@media (prefers-reduced-motion: reduce){.gold-text{animation:none}}
 #cover.out{opacity:0;transition:opacity .8s ease;pointer-events:none}
 </style>
 </head>
@@ -90,10 +99,10 @@ label{font-size:14px;font-weight:600}
 <div id="cover" role="dialog" aria-label="Undangan pernikahan">
   <div class="cv">
     <small>The Wedding of</small>
-    <h1>Edward &amp; Gwen</h1>
+    <h1 class="gold-text">Edward &amp; Gwen</h1>
     <p class="tgl">Sabtu, 20 Maret 2027</p>
     <p class="kepada">Kepada Yth.</p>
-    <p id="coverNama" class="nama">Bapak/Ibu/Saudara/i</p>
+    <p id="coverNama" class="nama gold-text">Bapak/Ibu/Saudara/i</p>
     <button id="bukaBtn" type="button">Buka Undangan</button>
   </div>
 </div>
