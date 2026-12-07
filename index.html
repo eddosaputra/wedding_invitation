@@ -157,21 +157,21 @@ label{font-size:14px;font-weight:600}
   <span class="sparkle" style="left:10%;top:14%"></span>
   <span class="sparkle" style="left:88%;top:82%;animation-delay:2.1s,0s"></span>
   <div class="band-inner">
-    <h2 class="shimmer-hero" style="color:#fff">Waktu &amp; Tempat</h2>
+    <h2 class="gold-text">Waktu &amp; Tempat</h2>
     <div style="display:flex;flex-wrap:wrap;gap:20px">
       <div class="lift" style="flex:1 1 280px;min-width:0;background:rgba(255,255,255,.95);color:var(--fg);border-radius:12px;padding:28px">
         <p style="margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)">Akad Nikah</p>
         <p style="margin:12px 0 4px;font-size:20px;font-weight:600">08.00 – 10.00 WIB</p>
-        <p style="margin:0 0 4px;color:var(--body)">Masjid Contoh Al-Ikhlas</p>
-        <p style="margin:0 0 16px;color:var(--muted);font-size:14px">Jl. Contoh No. 1, Palembang (alamat ilustrasi)</p>
-        <a href="https://www.google.com/maps/search/?api=1&query=Masjid+Contoh+Palembang" target="_blank" rel="noopener" style="color:var(--accent);font-size:14px;font-weight:600">Buka di Google Maps</a>
+        <p style="margin:0 0 4px;color:var(--body)">Vihara Dharmakirti</p>
+        <p style="margin:0 0 16px;color:var(--muted);font-size:14px">Jl. Kapten Marzuki No. 496, 20 Ilir D. III, Kec. Ilir Timur I, Kota Palembang, Sumatera Selatan 30121</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=Vihara+Dharmakirti+Palembang" target="_blank" rel="noopener" style="color:var(--accent);font-size:14px;font-weight:600">Buka di Google Maps</a>
       </div>
       <div class="lift" style="flex:1 1 280px;min-width:0;background:rgba(255,255,255,.95);color:var(--fg);border-radius:12px;padding:28px">
         <p style="margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)">Resepsi</p>
-        <p style="margin:12px 0 4px;font-size:20px;font-weight:600">11.00 – 14.00 WIB</p>
-        <p style="margin:0 0 4px;color:var(--body)">Gedung Serbaguna Contoh</p>
-        <p style="margin:0 0 16px;color:var(--muted);font-size:14px">Jl. Contoh No. 22, Palembang (alamat ilustrasi)</p>
-        <a href="https://www.google.com/maps/search/?api=1&query=Gedung+Serbaguna+Palembang" target="_blank" rel="noopener" style="color:var(--accent);font-size:14px;font-weight:600">Buka di Google Maps</a>
+        <p style="margin:12px 0 4px;font-size:20px;font-weight:600">12.00 – 14.00 WIB</p>
+        <p style="margin:0 0 4px;color:var(--body)">Hotel Arista</p>
+        <p style="margin:0 0 16px;color:var(--muted);font-size:14px">l. Kapten A. Rivai, Sungai Pangeran, Kec. Ilir Tim. I, Kota Palembang, Sumatera Selatan 30129</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Arista+Palembang" target="_blank" rel="noopener" style="color:var(--accent);font-size:14px;font-weight:600">Buka di Google Maps</a>
       </div>
     </div>
   </div>
@@ -186,7 +186,7 @@ label{font-size:14px;font-weight:600}
       <span class="sparkle" style="left:-8px;top:-8px;animation-delay:.9s,0s"></span>
     </div>
     <div style="flex:1 1 280px;min-width:0">
-      <p style="margin:0 0 16px;font-size:16px;line-height:1.8;color:var(--body)">Edward dan Gwen pertama kali bertemu di Paris, dari sebuah obrolan ringan tentang kopi. Perjalanan itu berlanjut menjadi dua tahun saling mengenal, hingga akhirnya Edward memberanikan diri melamar. (Cerita ilustrasi)</p>
+      <p style="margin:0 0 16px;font-size:16px;line-height:1.8;color:var(--body)">Edward dan Gwen pertama kali bertemu di Paris, dari sebuah obrolan ringan tentang kopi. Perjalanan itu berlanjut menjadi dua tahun saling mengenal, hingga akhirnya Edward memberanikan diri melamar.</p>
       <img src="assets/ceremony.jpg" alt="Upacara pernikahan di balkon dengan latar Menara Eiffel" style="display:block;width:100%;height:220px;object-fit:cover;border-radius:14px">
     </div>
   </div>
@@ -393,6 +393,7 @@ setInterval(loadWishes, 10000);
   }, { threshold: 0.15 });
   targets.forEach(el => io.observe(el));
 })();
+document.querySelectorAll('h2').forEach(h => h.classList.add('gold-text'));
 </script>
 </body>
 </html>
