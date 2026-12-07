@@ -72,6 +72,12 @@ label{font-size:14px;font-weight:600}
 .rv{opacity:0;transform:translateY(32px);transition:opacity .9s ease,transform .9s ease}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){.rv{opacity:1;transform:none;transition:none}}
+.foot{position:relative;overflow:hidden;text-align:center;margin-top:88px;padding:80px 24px;color:#fff;min-height:260px;display:flex;align-items:center;justify-content:center}
+.slides{position:absolute;inset:0}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.slides img.on{opacity:1}
+.foot-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,12,.65),rgba(20,16,12,.8))}
+.foot-inner{position:relative;max-width:480px}
 [hidden]{display:none!important}
 #cover{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:24px;background:#14100c url('assets/hero-kiss.jpg') center/cover no-repeat}
 #cover::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,12,.6),rgba(20,16,12,.85))}
@@ -132,13 +138,15 @@ label{font-size:14px;font-weight:600}
     <p style="margin:0;font-size:13px;letter-spacing:.2em;text-transform:uppercase">The Wedding of</p>
     <h1 class="shimmer-hero">Edward &amp; Gwen</h1>
     <p style="margin:0;font-size:18px">Sabtu, 20 Maret 2027</p>
-    <p style="margin:20px 0 0;font-size:12px;opacity:.85"></p>
+    <p style="margin:20px 0 0;font-size:12px;opacity:.85">Contoh data ilustrasi. Ganti dengan data pasangan sebenarnya.</p>
   </div>
 </section>
 
 <!-- PEMBUKA -->
 <section class="wrap" style="text-align:center;padding-top:0">
-  <p class="serif" style="margin:0;font-style:italic;font-size:24px;line-height:1.6">Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu pada pernikahan kami.</p>
+  <div class="card" style="padding:36px 28px">
+    <p class="serif" style="margin:0;font-style:italic;font-size:24px;line-height:1.6">Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu pada pernikahan kami.</p>
+  </div>
 </section>
 
 <!-- HITUNG MUNDUR -->
@@ -162,16 +170,16 @@ label{font-size:14px;font-weight:600}
       <div class="lift" style="flex:1 1 280px;min-width:0;background:rgba(255,255,255,.95);color:var(--fg);border-radius:12px;padding:28px">
         <p style="margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)">Akad Nikah</p>
         <p style="margin:12px 0 4px;font-size:20px;font-weight:600">08.00 – 10.00 WIB</p>
-        <p style="margin:0 0 4px;color:var(--body)">Vihara Dharmakirti</p>
-        <p style="margin:0 0 16px;color:var(--muted);font-size:14px">Jl. Kapten Marzuki No. 496, 20 Ilir D. III, Kec. Ilir Timur I, Kota Palembang, Sumatera Selatan 30121</p>
-        <a href="https://www.google.com/maps/search/?api=1&query=Vihara+Dharmakirti+Palembang" target="_blank" rel="noopener" style="color:var(--accent);font-size:14px;font-weight:600">Buka di Google Maps</a>
+        <p style="margin:0 0 4px;color:var(--body)">Masjid Contoh Al-Ikhlas</p>
+        <p style="margin:0 0 16px;color:var(--muted);font-size:14px">Jl. Contoh No. 1, Palembang (alamat ilustrasi)</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=Masjid+Contoh+Palembang" target="_blank" rel="noopener" style="color:var(--accent);font-size:14px;font-weight:600">Buka di Google Maps</a>
       </div>
       <div class="lift" style="flex:1 1 280px;min-width:0;background:rgba(255,255,255,.95);color:var(--fg);border-radius:12px;padding:28px">
         <p style="margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)">Resepsi</p>
-        <p style="margin:12px 0 4px;font-size:20px;font-weight:600">12.00 – 14.00 WIB</p>
-        <p style="margin:0 0 4px;color:var(--body)">Hotel Arista</p>
-        <p style="margin:0 0 16px;color:var(--muted);font-size:14px">l. Kapten A. Rivai, Sungai Pangeran, Kec. Ilir Tim. I, Kota Palembang, Sumatera Selatan 30129</p>
-        <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Arista+Palembang" target="_blank" rel="noopener" style="color:var(--accent);font-size:14px;font-weight:600">Buka di Google Maps</a>
+        <p style="margin:12px 0 4px;font-size:20px;font-weight:600">11.00 – 14.00 WIB</p>
+        <p style="margin:0 0 4px;color:var(--body)">Gedung Serbaguna Contoh</p>
+        <p style="margin:0 0 16px;color:var(--muted);font-size:14px">Jl. Contoh No. 22, Palembang (alamat ilustrasi)</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=Gedung+Serbaguna+Palembang" target="_blank" rel="noopener" style="color:var(--accent);font-size:14px;font-weight:600">Buka di Google Maps</a>
       </div>
     </div>
   </div>
@@ -186,7 +194,7 @@ label{font-size:14px;font-weight:600}
       <span class="sparkle" style="left:-8px;top:-8px;animation-delay:.9s,0s"></span>
     </div>
     <div style="flex:1 1 280px;min-width:0">
-      <p style="margin:0 0 16px;font-size:16px;line-height:1.8;color:var(--body)">Edward dan Gwen pertama kali bertemu di Paris, dari sebuah obrolan ringan tentang kopi. Perjalanan itu berlanjut menjadi dua tahun saling mengenal, hingga akhirnya Edward memberanikan diri melamar.</p>
+      <p style="margin:0 0 16px;font-size:16px;line-height:1.8;color:var(--body)">Edward dan Gwen pertama kali bertemu di Paris, dari sebuah obrolan ringan tentang kopi. Perjalanan itu berlanjut menjadi dua tahun saling mengenal, hingga akhirnya Edward memberanikan diri melamar. (Cerita ilustrasi)</p>
       <img src="assets/ceremony.jpg" alt="Upacara pernikahan di balkon dengan latar Menara Eiffel" style="display:block;width:100%;height:220px;object-fit:cover;border-radius:14px">
     </div>
   </div>
@@ -221,7 +229,7 @@ label{font-size:14px;font-weight:600}
       <input id="nama" class="field" type="text" placeholder="Nama Anda" required>
       <label for="hadir">Kehadiran</label>
       <select id="hadir" class="field">
-        <option>Hadir</option>
+        <option>Insya Allah hadir</option>
         <option>Maaf, tidak bisa hadir</option>
       </select>
       <label for="ucapan">Ucapan dan doa</label>
@@ -248,16 +256,30 @@ label{font-size:14px;font-weight:600}
   <h2>Amplop Digital</h2>
   <div class="card lift" style="text-align:center">
     <p style="margin:0;font-size:14px;color:var(--muted)">Bank BCA</p>
-    <p style="margin:8px 0;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums">1234 5678 90</p>
-    <p style="margin:0;font-size:14px;color:var(--body)">a.n. Gwen</p>
+    <p id="noRek" style="margin:8px 0;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums">1234 5678 90</p>
+    <p style="margin:0;font-size:14px;color:var(--body)">a.n. Gwen (rekening contoh)</p>
+    <button id="salinBtn" type="button" class="btn" style="border:0;margin-top:16px">Salin nomor rekening</button>
+    <p id="salinMsg" style="margin:10px 0 0;font-size:14px;color:var(--muted)" aria-live="polite"></p>
   </div>
 </section>
 
-<footer style="position:relative;text-align:center;margin-top:88px;padding:24px;font-size:14px;color:var(--muted)">
-  <span class="sparkle" style="left:24%;top:0;animation-delay:1s,0s"></span>
-  <span class="sparkle" style="left:70%;top:6px;animation-delay:2.6s,0s"></span>
-  <p class="serif" style="margin:0;font-style:italic;font-size:22px;color:var(--fg)">Terima kasih atas doa dan kehadiran Anda.</p>
-  <p class="shimmer serif" style="margin:14px 0 0;font-size:20px;font-weight:600">Edward &amp; Gwen</p>
+<footer class="foot">
+  <div class="slides" aria-hidden="true">
+    <img class="on" src="assets/hero-kiss.jpg" alt="">
+    <img src="assets/ballroom.jpg" alt="">
+    <img src="assets/stairs.jpg" alt="">
+    <img src="assets/ceremony.jpg" alt="">
+    <img src="assets/toast.jpg" alt="">
+    <img src="assets/rooftop-day.jpg" alt="">
+    <img src="assets/kiss-bokeh.jpg" alt="">
+  </div>
+  <div class="foot-shade"></div>
+  <span class="sparkle" style="left:24%;top:8px;animation-delay:1s,0s"></span>
+  <span class="sparkle" style="left:70%;top:14px;animation-delay:2.6s,0s"></span>
+  <div class="foot-inner">
+    <p class="serif" style="margin:0;font-style:italic;font-size:22px">Terima kasih atas doa dan kehadiran Anda.</p>
+    <p class="shimmer serif" style="margin:14px 0 0;font-size:20px;font-weight:600">Edward &amp; Gwen</p>
+  </div>
 </footer>
 
 <script>
@@ -393,7 +415,32 @@ setInterval(loadWishes, 10000);
   }, { threshold: 0.15 });
   targets.forEach(el => io.observe(el));
 })();
+
+/* Judul h2 (Waktu & Tempat, Cerita, Galeri, dll) diberi efek emas */
 document.querySelectorAll('h2').forEach(h => h.classList.add('gold-text'));
+
+/* Slideshow foto di footer: ganti foto setiap 3 detik */
+(function(){
+  const imgs = document.querySelectorAll('.slides img');
+  let i = 0;
+  setInterval(() => {
+    imgs[i].classList.remove('on');
+    i = (i + 1) % imgs.length;
+    imgs[i].classList.add('on');
+  }, 3000);
+})();
+
+/* Salin nomor rekening */
+document.getElementById('salinBtn').addEventListener('click', async () => {
+  const no = document.getElementById('noRek').textContent.replace(/\s/g, '');
+  const msg = document.getElementById('salinMsg');
+  try {
+    await navigator.clipboard.writeText(no);
+    msg.textContent = 'Nomor rekening sudah disalin';
+  } catch (e) {
+    msg.textContent = 'Gagal menyalin otomatis. Silakan salin manual: ' + no;
+  }
+});
 </script>
 </body>
 </html>
