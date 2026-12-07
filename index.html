@@ -176,13 +176,24 @@ label{font-size:14px;font-weight:600}
   </div>
 </section>
 
-<!-- KOLOM UCAPAN (form Google, tersimpan ke spreadsheet) -->
+<!-- KOLOM UCAPAN -->
 <section class="wrap">
   <h2>Kirim Ucapan &amp; Doa</h2>
-  <div class="card" style="padding:12px">
-    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfrxNGnJQueDLAlyNfB3CDvD2sckRNN1Yps851NC9OudZ-4hA/viewform?embedded=true" title="Form ucapan dan doa" style="display:block;width:100%;height:760px;border:0" loading="lazy">Memuat formulir...</iframe>
-  </div>
-  <p style="margin:12px 0 0;text-align:center;font-size:13px;color:var(--muted)">Setelah mengirim, ucapan akan muncul di daftar di bawah. Kalau belum muncul, tekan tombol muat ulang.</p>
+  <form id="ucapanForm" class="card lift" style="text-align:left">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <label for="nama">Nama</label>
+      <input id="nama" class="field" type="text" placeholder="Nama Anda" required>
+      <label for="hadir">Kehadiran</label>
+      <select id="hadir" class="field">
+        <option>Insya Allah hadir</option>
+        <option>Maaf, tidak bisa hadir</option>
+      </select>
+      <label for="ucapan">Ucapan dan doa</label>
+      <textarea id="ucapan" class="field" rows="4" placeholder="Tulis ucapan untuk kedua mempelai" required></textarea>
+      <button id="kirimBtn" class="btn" type="submit" style="border:0">Kirim Ucapan</button>
+      <p id="formMsg" style="margin:0;font-size:14px;color:var(--muted)" aria-live="polite"></p>
+    </div>
+  </form>
 </section>
 
 <!-- UCAPAN -->
@@ -195,9 +206,6 @@ label{font-size:14px;font-weight:600}
     </div>
     <div id="wishList"></div>
   </div>
-  <p style="margin:16px 0 0;text-align:center;font-size:14px">
-    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfrxNGnJQueDLAlyNfB3CDvD2sckRNN1Yps851NC9OudZ-4hA/viewform?usp=publish-editor" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">Tulis ucapan lewat form</a>
-  </p>
 </section>
 
 <!-- AMPLOP DIGITAL -->
@@ -218,11 +226,10 @@ label{font-size:14px;font-weight:600}
 </footer>
 
 <script>
-/* ==== PENGATURAN: ganti sesuai data Anda ==== */
+/* ==== PENGATURAN ==== */
 const WEDDING = new Date('2027-03-20T08:00:00+07:00');
-const WA_NUMBER = '6289524420252';
-const SHEET_ID = '1W52gAbksfB2uCQJ_PmxpNyqVRx8Gx0QqbEpdX3zOsuY';
-const SHEET_NAME = 'Sheet1'; // ganti ke 'Form Responses 1' jika form Anda membuat tab itu
+// Tempel URL Web App Apps Script Anda di sini (lihat petunjuk)
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx1Kw-9ZeUJZNa18RQcjlKm2rtcpHSCWk7_EQBlcWwS0h50hMQDqYJkdqOmV7ufwZ8gLA/exec';
 
 /* ==== Hitung mundur ==== */
 function tick(){
@@ -262,53 +269,60 @@ const galeri = document.getElementById('galeri');
 document.getElementById('galPrev').onclick = () => galeri.scrollBy({left:-340, behavior:'smooth'});
 document.getElementById('galNext').onclick = () => galeri.scrollBy({left: 340, behavior:'smooth'});
 
-/* ==== Daftar ucapan dari Google Sheets ==== */
-function parseCSV(text){
-  const rows = []; let row = [], cell = '', q = false;
-  for (let i = 0; i < text.length; i++){
-    const c = text[i];
-    if (q){
-      if (c === '"' && text[i+1] === '"'){ cell += '"'; i++; }
-      else if (c === '"') q = false;
-      else cell += c;
-    } else if (c === '"') q = true;
-    else if (c === ','){ row.push(cell); cell = ''; }
-    else if (c === '\n' || c === '\r'){
-      if (c === '\r' && text[i+1] === '\n') i++;
-      row.push(cell); rows.push(row); row = []; cell = '';
-    } else cell += c;
+/* ==== Kirim ucapan ==== */
+const form = document.getElementById('ucapanForm');
+const formMsg = document.getElementById('formMsg');
+const kirimBtn = document.getElementById('kirimBtn');
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const nama = document.getElementById('nama').value.trim();
+  const ucapan = document.getElementById('ucapan').value.trim();
+  const hadir = document.getElementById('hadir').value;
+  if (!nama || !ucapan){ formMsg.textContent = 'Nama dan ucapan wajib diisi.'; return; }
+  if (SCRIPT_URL.startsWith('PASTE')){ formMsg.textContent = 'Halaman belum terhubung ke penyimpanan ucapan.'; return; }
+  kirimBtn.disabled = true;
+  formMsg.textContent = 'Mengirim...';
+  try {
+    // mode no-cors: browser tidak bisa membaca balasan, tapi data tetap terkirim
+    await fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ nama, ucapan, hadir })
+    });
+    form.reset();
+    formMsg.textContent = 'Terima kasih! Ucapan Anda sudah dikirim.';
+    setTimeout(loadWishes, 2500);
+  } catch (err){
+    formMsg.textContent = 'Gagal mengirim. Periksa koneksi lalu coba lagi.';
+  } finally {
+    kirimBtn.disabled = false;
   }
-  if (cell || row.length){ row.push(cell); rows.push(row); }
-  return rows;
-}
+});
+
+/* ==== Daftar ucapan ==== */
 async function loadWishes(){
   const status = document.getElementById('wishStatus');
   const list = document.getElementById('wishList');
+  if (SCRIPT_URL.startsWith('PASTE')){ status.textContent = 'Belum terhubung ke penyimpanan ucapan.'; return; }
   try {
-    const url = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:csv&sheet=' + encodeURIComponent(SHEET_NAME);
-    const res = await fetch(url);
+    const res = await fetch(SCRIPT_URL);
     if (!res.ok) throw new Error('http ' + res.status);
-    const rows = parseCSV(await res.text()).filter(r => r.some(x => x.trim()));
-    if (rows.length < 2){ status.textContent = 'Belum ada ucapan. Jadilah yang pertama!'; return; }
-    const head = rows[0].map(h => h.trim().toLowerCase());
-    const iNama = head.findIndex(h => /nama|name/.test(h));
-    const iWish = head.findIndex(h => /ucapan|wish|doa|pesan/.test(h));
-    if (iWish < 0){ status.textContent = 'Kolom ucapan belum ditemukan di spreadsheet.'; return; }
-    const items = rows.slice(1).filter(r => (r[iWish] || '').trim()).reverse();
-    status.textContent = items.length + ' ucapan';
+    const items = await res.json();
+    status.textContent = items.length ? items.length + ' ucapan' : 'Belum ada ucapan. Jadilah yang pertama!';
     list.textContent = '';
-    items.forEach(r => {
+    items.forEach(it => {
       const box = document.createElement('div'); box.className = 'wish';
-      const b = document.createElement('b'); b.textContent = (iNama >= 0 && r[iNama]) ? r[iNama] : 'Tamu';
-      const p = document.createElement('p'); p.textContent = r[iWish];
+      const b = document.createElement('b'); b.textContent = it.nama || 'Tamu';
+      const p = document.createElement('p'); p.textContent = it.ucapan;
       box.append(b, p); list.append(box);
     });
   } catch (err){
-    status.textContent = 'Ucapan belum bisa dimuat. Coba muat ulang halaman.';
+    status.textContent = 'Ucapan belum bisa dimuat. Coba muat ulang.';
   }
 }
-loadWishes();
 document.getElementById('wishReload').onclick = loadWishes;
+loadWishes();
 setInterval(loadWishes, 30000);
 </script>
 </body>
