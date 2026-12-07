@@ -176,31 +176,23 @@ label{font-size:14px;font-weight:600}
   </div>
 </section>
 
-<!-- KONFIRMASI KEHADIRAN -->
+<!-- KOLOM UCAPAN (form Google, tersimpan ke spreadsheet) -->
 <section class="wrap">
-  <h2>Konfirmasi Kehadiran</h2>
-  <div class="card lift" style="text-align:left">
-    <div style="display:flex;flex-direction:column;gap:16px">
-      <label for="nama">Nama</label>
-      <input id="nama" class="field" type="text" placeholder="Nama Anda">
-      <label for="hadir">Kehadiran</label>
-      <select id="hadir" class="field">
-        <option>Insya Allah hadir</option>
-        <option>Maaf, tidak bisa hadir</option>
-      </select>
-      <label for="ucapan">Ucapan dan doa</label>
-      <textarea id="ucapan" class="field" rows="3" placeholder="Tulis ucapan untuk kedua mempelai"></textarea>
-      <a id="waLink" class="btn" href="#" target="_blank" rel="noopener" style="text-align:center">Kirim lewat WhatsApp</a>
-      <p style="margin:0;font-size:12px;color:var(--muted)">WhatsApp akan terbuka dengan pesan yang sudah terisi. Tekan kirim untuk menyelesaikan.</p>
-    </div>
+  <h2>Kirim Ucapan &amp; Doa</h2>
+  <div class="card" style="padding:12px">
+    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfrxNGnJQueDLAlyNfB3CDvD2sckRNN1Yps851NC9OudZ-4hA/viewform?embedded=true" title="Form ucapan dan doa" style="display:block;width:100%;height:760px;border:0" loading="lazy">Memuat formulir...</iframe>
   </div>
+  <p style="margin:12px 0 0;text-align:center;font-size:13px;color:var(--muted)">Setelah mengirim, ucapan akan muncul di daftar di bawah. Kalau belum muncul, tekan tombol muat ulang.</p>
 </section>
 
 <!-- UCAPAN -->
 <section class="wrap">
   <h2>Ucapan &amp; Doa</h2>
   <div class="card">
-    <div id="wishStatus" style="font-size:14px;color:var(--muted);margin-bottom:16px">Memuat ucapan...</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap">
+      <div id="wishStatus" style="font-size:14px;color:var(--muted)">Memuat ucapan...</div>
+      <button id="wishReload" type="button" class="btn" style="padding:10px 18px;font-size:14px">Muat ulang</button>
+    </div>
     <div id="wishList"></div>
   </div>
   <p style="margin:16px 0 0;text-align:center;font-size:14px">
@@ -270,19 +262,6 @@ const galeri = document.getElementById('galeri');
 document.getElementById('galPrev').onclick = () => galeri.scrollBy({left:-340, behavior:'smooth'});
 document.getElementById('galNext').onclick = () => galeri.scrollBy({left: 340, behavior:'smooth'});
 
-/* ==== Konfirmasi lewat WhatsApp ==== */
-const waLink = document.getElementById('waLink');
-function updateWa(){
-  const nama = document.getElementById('nama').value.trim() || '-';
-  const hadir = document.getElementById('hadir').value;
-  const ucapan = document.getElementById('ucapan').value.trim() || '-';
-  const text = 'Konfirmasi kehadiran pernikahan Edward & Gwen\nNama: ' + nama + '\nKehadiran: ' + hadir + '\nUcapan: ' + ucapan;
-  waLink.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text);
-}
-['nama','hadir','ucapan'].forEach(id => document.getElementById(id).addEventListener('input', updateWa));
-document.getElementById('hadir').addEventListener('change', updateWa);
-updateWa();
-
 /* ==== Daftar ucapan dari Google Sheets ==== */
 function parseCSV(text){
   const rows = []; let row = [], cell = '', q = false;
@@ -329,6 +308,8 @@ async function loadWishes(){
   }
 }
 loadWishes();
+document.getElementById('wishReload').onclick = loadWishes;
+setInterval(loadWishes, 30000);
 </script>
 </body>
 </html>
