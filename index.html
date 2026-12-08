@@ -84,6 +84,10 @@ label{font-size:14px;font-weight:600}
 @media (prefers-reduced-motion: reduce){.rv{opacity:1;transform:none;transition:none}}
 .bk{position:relative;overflow:hidden}
 .bk>*:not(.bokeh){position:relative}
+.dw{display:inline-block;white-space:nowrap}
+.dch{display:inline-block;opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.4);filter:blur(7px);transition:opacity .6s ease var(--d),transform .8s cubic-bezier(.2,.7,.3,1) var(--d),filter .6s ease var(--d)}
+.in .dch{opacity:1;transform:none;filter:none}
+@media (prefers-reduced-motion: reduce){.dch{opacity:1;transform:none;filter:none;transition:none}}
 [hidden]{display:none!important}
 #cover{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:24px;background:#14100c url('assets/hero-kiss.jpg') center/cover no-repeat}
 #cover::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,12,.6),rgba(20,16,12,.85))}
@@ -459,6 +463,33 @@ setInterval(loadWishes, 10000);
     });
   }, { threshold: 0.15 });
   targets.forEach(el => io.observe(el));
+})();
+
+/* Pecah judul dan kalimat per huruf agar bisa menyebar seperti debu saat digulir */
+(function(){
+  const els = document.querySelectorAll('section:not(.hero) h2, section:not(.hero) p.serif');
+  els.forEach(el => {
+    const words = el.textContent.trim().split(/\s+/);
+    el.textContent = '';
+    let idx = 0;
+    words.forEach((w, wi) => {
+      const word = document.createElement('span');
+      word.className = 'dw';
+      [...w].forEach(ch => {
+        const c = document.createElement('span');
+        c.className = 'dch';
+        c.textContent = ch;
+        c.style.setProperty('--x', (Math.random() * 120 - 60).toFixed(1) + 'px');
+        c.style.setProperty('--y', (-30 - Math.random() * 90).toFixed(1) + 'px');
+        c.style.setProperty('--r', (Math.random() * 60 - 30).toFixed(0) + 'deg');
+        c.style.setProperty('--d', (idx * 0.012).toFixed(3) + 's');
+        idx++;
+        word.appendChild(c);
+      });
+      el.appendChild(word);
+      if (wi < words.length - 1) el.appendChild(document.createTextNode(' '));
+    });
+  });
 })();
 
 /* Judul h2 diberi efek emas */
