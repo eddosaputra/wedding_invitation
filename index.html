@@ -84,9 +84,12 @@ label{font-size:14px;font-weight:600}
 @media (prefers-reduced-motion: reduce){.rv{opacity:1;transform:none;transition:none}}
 .bk{position:relative;overflow:hidden}
 .bk>*:not(.bokeh){position:relative}
+.cd-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cd-row .card{padding:20px 8px!important}
+@media (max-width:480px){.cd-row .serif{font-size:30px!important}.cd-row .card{padding:14px 4px!important}}
 .dw{display:inline-block;white-space:nowrap}
-.dch{display:inline-block;opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.4);filter:blur(7px);transition:opacity .6s ease var(--d),transform .8s cubic-bezier(.2,.7,.3,1) var(--d),filter .6s ease var(--d)}
-.in .dch{opacity:1;transform:none;filter:none}
+.dch{display:inline-block;opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.4);filter:blur(7px);transition:opacity 1.1s ease var(--d),transform 1.4s cubic-bezier(.2,.7,.3,1) var(--d),filter 1.1s ease var(--d)}
+.in .dch,.dust-el.on .dch{opacity:1;transform:none;filter:none}
 @media (prefers-reduced-motion: reduce){.dch{opacity:1;transform:none;filter:none;transition:none}}
 [hidden]{display:none!important}
 #cover{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:24px;background:#14100c url('assets/hero-kiss.jpg') center/cover no-repeat}
@@ -215,7 +218,7 @@ label{font-size:14px;font-weight:600}
 <!-- HITUNG MUNDUR -->
 <section class="wrap">
   <h2>Countdown Timer</h2>
-  <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:16px">
+  <div class="cd-row">
     <div class="card lift" style="flex:1 1 120px;padding:20px 12px;text-align:center"><div id="cdDays" class="serif" style="font-size:40px;font-weight:600;font-variant-numeric:tabular-nums">0</div><div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)">Hari</div></div>
     <div class="card lift" style="flex:1 1 120px;padding:20px 12px;text-align:center"><div id="cdHours" class="serif" style="font-size:40px;font-weight:600;font-variant-numeric:tabular-nums">00</div><div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)">Jam</div></div>
     <div class="card lift" style="flex:1 1 120px;padding:20px 12px;text-align:center"><div id="cdMins" class="serif" style="font-size:40px;font-weight:600;font-variant-numeric:tabular-nums">00</div><div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)">Menit</div></div>
@@ -461,13 +464,13 @@ setInterval(loadWishes, 10000);
       if (en.isIntersecting) en.target.classList.add('in');
       else if (en.boundingClientRect.top > 0) en.target.classList.remove('in');
     });
-  }, { threshold: 0.15 });
+  }, { threshold: 0, rootMargin: '0px 0px 20% 0px' });
   targets.forEach(el => io.observe(el));
 })();
 
 /* Pecah judul dan kalimat per huruf agar bisa menyebar seperti debu saat digulir */
 (function(){
-  const els = document.querySelectorAll('section:not(.hero) h2, section:not(.hero) p.serif');
+  const els = document.querySelectorAll('section:not(.hero) p.serif');
   els.forEach(el => {
     const words = el.textContent.trim().split(/\s+/);
     el.textContent = '';
@@ -482,7 +485,7 @@ setInterval(loadWishes, 10000);
         c.style.setProperty('--x', (Math.random() * 120 - 60).toFixed(1) + 'px');
         c.style.setProperty('--y', (-30 - Math.random() * 90).toFixed(1) + 'px');
         c.style.setProperty('--r', (Math.random() * 60 - 30).toFixed(0) + 'deg');
-        c.style.setProperty('--d', (idx * 0.012).toFixed(3) + 's');
+        c.style.setProperty('--d', (idx * 0.025).toFixed(3) + 's');
         idx++;
         word.appendChild(c);
       });
@@ -490,6 +493,14 @@ setInterval(loadWishes, 10000);
       if (wi < words.length - 1) el.appendChild(document.createTextNode(' '));
     });
   });
+  /* Tiap judul dipantau sendiri, jadi muncul tepat saat terlihat di layar HP */
+  const dio = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) en.target.classList.add('on');
+      else if (en.boundingClientRect.top > 0) en.target.classList.remove('on');
+    });
+  }, { threshold: 0, rootMargin: '0px 0px 20% 0px' });
+  els.forEach(el => { el.classList.add('dust-el'); dio.observe(el); });
 })();
 
 /* Judul h2 diberi efek emas */
